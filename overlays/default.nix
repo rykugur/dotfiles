@@ -17,6 +17,25 @@
       system = prev.stdenv.hostPlatform.system;
     in
     {
+      # Backport https://github.com/NixOS/nixpkgs/pull/596428 until the pin
+      # includes it: Discord's new bootstrapper must use the bundled modules.
+      discord =
+        if prev.stdenv.hostPlatform.isLinux then
+          prev.discord.override {
+            unwrappedDiscord = prev.discord.unwrappedDiscord.overrideAttrs (old: {
+              postInstall = (old.postInstall or "") + ''
+                for app in "$out"/opt/*/; do
+                  ${prev.jq}/bin/jq --arg root "''${app}modules" \
+                    '. + { disableUpdater: true, localModulesRoot: $root }' \
+                    "$app/resources/build_info.json" > build_info.json
+                  install -m444 build_info.json "$app/resources/build_info.json"
+                done
+              '';
+            });
+          }
+        else
+          prev.discord;
+
       # Backport https://github.com/pyfa-org/Pyfa/pull/2835 while nixpkgs still
       # depends on insecure python-jose. Drop once nixpkgs ships the migration.
       pyfa = prev.pyfa.overridePythonAttrs (old: {
