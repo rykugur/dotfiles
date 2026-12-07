@@ -99,7 +99,7 @@ let
         self.modules.nixos.ntsync
         self.modules.nixos.obs-studio
         self.modules.nixos.logitech
-        self.modules.nixos.razer
+        # self.modules.nixos.razer
         self.modules.nixos.steam
         self.modules.nixos.gaming
 
