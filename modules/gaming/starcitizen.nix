@@ -50,10 +50,7 @@
         package = nixCitizenPkgs.rsi-launcher;
         enableNTsync = false; # Jezrien imports the standalone ntsync module.
 
-        # Launch OpenTrack alongside RSI Launcher in the same Wine environment.
         preCommands = ''
-          ${pkgs.opentrack}/bin/opentrack &
-          scOpentrackPid=$!
           export MESA_VK_WSI_PRESENT_MODE=mailbox
           export DXVK_HUD=compiler
           export MANGO_HUD=1
@@ -62,9 +59,6 @@
           export WINE_HIDE_NVIDIA_GPU=1
           export PROTON_ENABLE_WAYLAND=1
           export WINEDLLOVERRIDES="$WINEDLLOVERRIDES;winewayland.drv=n,b"
-        '';
-        postCommands = ''
-          kill "$scOpentrackPid" 2>/dev/null || true
         '';
 
         patchXwayland = true;

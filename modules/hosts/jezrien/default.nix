@@ -36,7 +36,7 @@ let
 
         self.modules.nixos.pipewire
         self.modules.nixos.starcitizen
-        self.modules.nixos.vr
+        self.modules.nixos.meta-quest-2
 
         self.modules.nixos._1password
         self.modules.nixos.btrfs
