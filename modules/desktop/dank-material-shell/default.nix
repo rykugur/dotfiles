@@ -169,8 +169,23 @@
                     ++ rykCfg.dankMaterialShell.extraRightWidgets
                     ++ [
                       "clipboard"
-                      "cpuUsage"
-                      "memUsage"
+                      {
+                        id = "sysmon";
+                        metrics = [
+                          {
+                            device = "cpu";
+                            vals = [ "usage" ];
+                            on = true;
+                          }
+                          {
+                            device = "memory";
+                            vals = [ "used" ];
+                            percent = true;
+                            on = true;
+                          }
+                        ];
+                        popout = "processes";
+                      }
                       "notificationButton"
                       # Click toggles idle inhibit indefinitely; right-click opens
                       # the duration presets popout (new in DMS 2.0). Blocks the
