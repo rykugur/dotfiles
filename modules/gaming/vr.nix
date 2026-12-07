@@ -3,19 +3,15 @@
   flake.modules.nixos.vr =
     { pkgs, ... }:
     {
-      environment.systemPackages = [ pkgs.wlx-overlay-s ];
+      # Temporary ADB support for Quest 2 USB streaming.
+      # Remove android-tools when switching to Bigscreen Beyond 2.
+      environment.systemPackages = [ pkgs.android-tools ];
 
-      programs.alvr = {
+      services.wivrn = {
         enable = true;
-        openFirewall = true;
-      };
-
-      services = {
-        monado.enable = true;
-        wivrn = {
-          enable = true;
-          openFirewall = true;
-        };
+        highPriority = true;
+        # ADB carries the USB stream, so no LAN firewall ports are needed.
+        openFirewall = false;
       };
     };
 }

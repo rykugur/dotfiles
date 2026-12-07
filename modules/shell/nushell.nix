@@ -18,7 +18,7 @@
         # niri, not Steam. Costs one bash subprocess per shell start.
         loadSessionVariables = true;
         extraEnv = ''
-          ${lib.optionalString pkgs.stdenv.isDarwin ''
+          ${lib.optionalString pkgs.stdenv.hostPlatform.isDarwin ''
             # Vendor autoload runs after config.nu, too late for shell integrations.
             $env.PATH = ($env.PATH | prepend [
               "/run/current-system/sw/bin"

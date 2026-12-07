@@ -17,6 +17,8 @@
             rev = "8235b5bb6032dea15901ab58a8218956f4494d08";
             hash = "sha256-0uRBbVI5GrXyUUvDlpa2w5djyRWMbl6rzpdOWR2TkPg=";
           };
+          # This snapshot already includes nixpkgs' SWIG 4.5 compatibility fix.
+          patches = [ ];
         };
       };
 

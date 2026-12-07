@@ -8,7 +8,7 @@
 }:
 
 let
-  version = "5.29.0";
+  version = "6.7.0";
 
   # Libraries needed by the bundled JRE's AWT/Swing
   runtimeLibs = [
@@ -35,8 +35,8 @@ stdenv.mkDerivation {
   inherit version;
 
   src = fetchurl {
-    url = "https://forgejo.k8s.local.ryk.sh/dusty/nix-assets/raw/commit/8cfc6c1fcbe1356a1baa30eaac425d5c254333ff/rift-${version}-linux-amd64.tar.gz";
-    sha256 = "sha256-KIHo/VVaIsMbN0GTh7LQ1tA71DuByiBwMzLzi52IPlc=";
+    url = "https://forgejo.k8s.local.ryk.sh/dusty/nix-assets/releases/download/rift-${version}/rift-${version}-linux-amd64.tar.gz";
+    sha256 = "sha256-I+QosjW8JRBzok6XQpTL7EPLqlawKTXA4OSP7TUEiiQ=";
   };
 
   nativeBuildInputs = [

@@ -17,6 +17,25 @@
       system = prev.stdenv.hostPlatform.system;
     in
     {
+      # Backport https://github.com/pyfa-org/Pyfa/pull/2835 while nixpkgs still
+      # depends on insecure python-jose. Drop once nixpkgs ships the migration.
+      pyfa = prev.pyfa.overridePythonAttrs (old: {
+        dependencies = builtins.filter (dep: dep.pname != "python-jose") old.dependencies ++ [
+          prev.python3Packages.pyjwt
+        ];
+        # Release sources use CRLF; fetchpatch normalizes the diff to LF.
+        prePatch = (old.prePatch or "") + ''
+          ${prev.dos2unix}/bin/dos2unix service/esiAccess.py
+        '';
+        patches = (old.patches or [ ]) ++ [
+          (prev.fetchpatch {
+            url = "https://github.com/pyfa-org/Pyfa/commit/d1b4651ab111916669a86b0ce1a2b838d4fb51ba.patch";
+            includes = [ "service/esiAccess.py" ];
+            hash = "sha256-S7TekzWrCEoqB/SyMTuzUg1pODljIHFKqj8jNSXvuMM=";
+          })
+        ];
+      });
+
       # 0.9.5 port of martinholy/herdr copy-on-select-primary + paste-on-middle-click.
       # Upstream does not take outside PRs; drop when a release ships these settings.
       herdr = prev.herdr.overrideAttrs (old: {

@@ -1,16 +1,12 @@
 { inputs, ... }:
 {
   flake.modules.homeManager.zen-browser =
-    { config, lib, pkgs, ... }:
-    let
-      zenPkg = inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default;
-    in
+    { ... }:
     {
       imports = [ inputs.zen-browser.homeModules.default ];
 
       programs.zen-browser = {
         enable = true;
-        package = zenPkg;
       };
 
       stylix.targets.zen-browser.enable = false; # this is borked, just manual for now
