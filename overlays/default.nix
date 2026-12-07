@@ -51,6 +51,22 @@
         ];
       });
 
+      # nixpkgs' dart-fixup-hook passes LD_LIBRARY_PATH to wrapProgram with
+      # literal `"` characters around it, so makeWrapper bakes a leading `"` into
+      # the first entry and a trailing `"` into the last. dart:ffi's
+      # DynamicLibrary.open("libsqlite3.so") then fails, Fladder's synced-item
+      # lookup throws on every playback attempt, and the UI only says "There was
+      # an error finding a compatible media type". Re-wrap the cached build rather
+      # than rebuilding Flutter for a one-line fix; drop this once nixpkgs ships
+      # the corrected hook (already fixed on master).
+      fladder = prev.runCommand "fladder-${prev.fladder.version}" { inherit (prev.fladder) meta; } ''
+        mkdir -p $out/bin
+        sed "/LD_LIBRARY_PATH/{s|'\"/nix/store|'/nix/store|g; s|/lib\"'|/lib'|g}" \
+          ${prev.fladder}/bin/fladder > $out/bin/fladder
+        chmod +x $out/bin/fladder
+        ln -s ${prev.fladder}/share $out/share
+      '';
+
       # openldap's syncreplication test (test017) is timing-sensitive and flaky in Nix's sandbox
       openldap = prev.openldap.overrideAttrs (_: {
         doCheck = false;
