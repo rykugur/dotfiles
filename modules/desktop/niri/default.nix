@@ -564,7 +564,7 @@
                     # Whether it self-promotes to fullscreen is racy, so pin
                     # it.
                     open-fullscreen = true;
-                    # variable-refresh-rate = true;
+                    variable-refresh-rate = true;
                   }
                 ]
               ++ (mkFloatingAppRules [
