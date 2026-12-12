@@ -152,6 +152,10 @@
       url = "github:obra/superpowers";
       flake = false;
     };
+    ponytail = {
+      url = "github:DietrichGebert/ponytail";
+      flake = false;
+    };
     claude-plugins-official = {
       url = "github:anthropics/claude-plugins-official";
       flake = false;

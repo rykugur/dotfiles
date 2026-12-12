@@ -12,6 +12,14 @@
       piIntercom = pkgs.pi-intercom;
       mcp = import ../_mcp.nix { inherit pkgs; };
       commonSkills = (import ../_skills.nix { inherit inputs pkgs; }).commonSkills;
+      ponytailSkills = map (name: {
+        inherit name;
+        src = "${inputs.ponytail}/skills/${name}";
+      }) (
+        builtins.attrNames (
+          lib.filterAttrs (_: type: type == "directory") (builtins.readDir "${inputs.ponytail}/skills")
+        )
+      );
       skillFiles = lib.listToAttrs (
         map (s: {
           name = ".omp/agent/skills/${s.name}";
@@ -19,7 +27,7 @@
             source = s.src;
             recursive = true;
           };
-        }) commonSkills
+        }) (commonSkills ++ ponytailSkills)
       );
       modelRoles = {
         default = "anthropic/claude-sonnet-5";
@@ -83,6 +91,8 @@
           # Package root keeps pi-intercom's relative imports and manifest together.
           ".omp/agent/extensions/pi-intercom".source = piIntercom;
           ".omp/agent/skills/pi-intercom".source = "${piIntercom}/skills/pi-intercom";
+          # Keep Ponytail's manifest, hooks, and skills together for relative imports.
+          ".omp/agent/extensions/ponytail".source = inputs.ponytail;
           # Cloudflare's multi-phase audit skill. OMP-only: it fans out many
           # isolated hunter/verifier subagents, which the other harnesses here
           # either cannot do or would do at much higher cost.

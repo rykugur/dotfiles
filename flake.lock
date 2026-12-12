@@ -1720,6 +1720,22 @@
         "type": "github"
       }
     },
+    "ponytail": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797049097,
+        "narHash": "sha256-kNRJM+H0I8UQxFu32lFKUZIgwU7jwZzi5vlVH7XzuAg=",
+        "owner": "DietrichGebert",
+        "repo": "ponytail",
+        "rev": "4b36f09c2754e7663f93afe1ee8b79b684e59356",
+        "type": "github"
+      },
+      "original": {
+        "owner": "DietrichGebert",
+        "repo": "ponytail",
+        "type": "github"
+      }
+    },
     "pre-commit-hooks": {
       "inputs": {
         "flake-compat": "flake-compat_3",
@@ -1837,6 +1853,7 @@
         "noctalia": "noctalia",
         "oh-my-pi": "oh-my-pi",
         "ompweb": "ompweb",
+        "ponytail": "ponytail",
         "rex": "rex",
         "ryze312-stackpkgs": "ryze312-stackpkgs",
         "shardpool": "shardpool",
