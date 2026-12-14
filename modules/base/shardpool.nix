@@ -17,6 +17,7 @@
       impermanence
       meta
       nix-defaults
+      rex
       ssh-server
       ;
   };
@@ -25,6 +26,7 @@
     inherit (inputs.shardpool.modules.homeManager)
       helix
       helix-lxc
+      rex
       starshipFormat
       television
       yazi
