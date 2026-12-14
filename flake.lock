@@ -1798,6 +1798,7 @@
     "rex": {
       "inputs": {
         "nixpkgs": [
+          "shardpool",
           "nixpkgs"
         ]
       },
@@ -1840,7 +1841,6 @@
         "noctalia": "noctalia",
         "oh-my-pi": "oh-my-pi",
         "ompweb": "ompweb",
-        "rex": "rex",
         "ryze312-stackpkgs": "ryze312-stackpkgs",
         "shardpool": "shardpool",
         "skills-anthropic": "skills-anthropic",
@@ -1963,6 +1963,7 @@
         "nixpkgs": [
           "nixpkgs"
         ],
+        "rex": "rex",
         "umbrella": [
           "umbrella"
         ],
@@ -1971,11 +1972,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1794072093,
-        "narHash": "sha256-kUuxeNOJYg+mhHjikY3oRTyJavsAkdDr1JP5SxBfPiM=",
+        "lastModified": 1797269603,
+        "narHash": "sha256-BS9ZaYKmBj0IJZRWgWV3jLUNFcCbgmzI/JSsLAkDa1w=",
         "owner": "rykugur",
         "repo": "shardpool",
-        "rev": "cefeca57ddb46f7ab69269a9d80891ec471efb0c",
+        "rev": "0e296946e38ed8b817e60d9f48b871b8b46d5449",
         "type": "github"
       },
       "original": {
