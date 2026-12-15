@@ -16,8 +16,8 @@
     import-tree.url = "github:vic/import-tree";
 
     # Shared headless-host modules, extracted so ashyn/khriss/wayne/oathgate
-    # stop pulling this flake's whole desktop closure. Everything it exports
-    # is re-exported here under its previous name by modules/_shardpool.nix.
+    # stop pulling this flake's whole desktop closure. Consumers import them
+    # straight from `inputs.shardpool`.
     shardpool = {
       url = "github:rykugur/shardpool";
       inputs.nixpkgs.follows = "nixpkgs";

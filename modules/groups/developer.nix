@@ -1,4 +1,4 @@
-{ self, ... }:
+{ inputs, self, ... }:
 {
   flake.modules.homeManager.developer =
     { lib, pkgs, ... }:
@@ -11,7 +11,7 @@
         yaak
 
         # terminal
-        helix
+        inputs.shardpool.modules.homeManager.helix
         ghostty
         kitty
         bat

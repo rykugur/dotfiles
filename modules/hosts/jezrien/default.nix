@@ -17,19 +17,20 @@ let
         self.modules.nixos.niri
         self.modules.nixos.dank-material-shell
 
-        self.modules.nixos.nix-defaults
+        inputs.shardpool.modules.nixos.nix-defaults
         self.modules.nixos.dotfiles-overlays
         # Vasher is down pending a rebuild (2026-10-28); re-add
         # self.modules.nixos.vasher-cache once it serves again. An unreachable
         # substituter costs ~10-20s of curl retries per narinfo miss.
         self.modules.nixos.ssh
-        self.modules.nixos.helix-root
+        inputs.shardpool.modules.nixos.helix-root
+        inputs.shardpool.modules.nixos.rex
         ./_configuration.nix
 
         inputs.home-manager.nixosModules.home-manager
         inputs.stylix.nixosModules.stylix
 
-        self.modules.nixos.meta
+        inputs.shardpool.modules.nixos.meta
         self.modules.nixos.fonts
         self.modules.nixos.login-shell
         self.modules.nixos.stylix
@@ -155,7 +156,7 @@ let
                   wow
                   eve-frontier
                   swappy
-                  television
+                  inputs.shardpool.modules.homeManager.television
                   wezterm
                   zen-browser
                 ];
@@ -181,8 +182,6 @@ let
                   pinta
                   xrandr
                   xbacklight
-
-                  rex
 
                   # misc gaming
                   dolphin-emu

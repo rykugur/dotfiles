@@ -5,7 +5,7 @@
   flake.nixosConfigurations.vasher = inputs.nixpkgs.lib.nixosSystem {
     system = "x86_64-linux";
     modules = [
-      self.modules.nixos.nix-defaults
+      inputs.shardpool.modules.nixos.nix-defaults
       self.modules.nixos.dotfiles-overlays
       ./_role.nix
       ./_platform-lxc.nix

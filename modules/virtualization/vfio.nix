@@ -7,7 +7,7 @@
       enabledNixos = inputs.nixpkgs.lib.nixosSystem {
         inherit system;
         modules = [
-          self.modules.nixos.meta
+          inputs.shardpool.modules.nixos.meta
           self.modules.nixos.vfio
           {
             nixpkgs.config.allowUnfree = true;

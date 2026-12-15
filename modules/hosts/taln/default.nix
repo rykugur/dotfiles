@@ -55,7 +55,7 @@ in
                 eve-frontier
                 starsector
                 superfile
-                television
+                inputs.shardpool.modules.homeManager.television
               ];
 
               home.packages = with pkgs; [

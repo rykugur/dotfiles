@@ -32,12 +32,6 @@ in
   omp-collab-relay = pkgs.callPackage ./omp-collab-relay.nix { src = inputs.oh-my-pi; };
 }
 // (
-  if pkgs.stdenv.hostPlatform.isLinux then
-    { rex = inputs.shardpool.packages.${pkgs.stdenv.hostPlatform.system}.rex; }
-  else
-    { }
-)
-// (
   # `pkgs` here is the overlay's `final`, whose `lib` the modifications
   # overlay itself extends — so deciding this attrset's keys with `lib`
   # recurses. Plain `if` only looks at `inputs`.

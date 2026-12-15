@@ -3,7 +3,7 @@
   flake.modules.nixos.ssh =
     { username, ... }:
     {
-      imports = [ self.modules.nixos.ssh-server ];
+      imports = [ inputs.shardpool.modules.nixos.ssh-server ];
 
       home-manager.users.${username}.imports = [ self.modules.homeManager.ssh ];
     };

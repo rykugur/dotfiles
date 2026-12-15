@@ -1,9 +1,9 @@
-{ self, ... }:
+{ inputs, ... }:
 {
   flake.modules.homeManager.starship =
     { config, lib, ... }:
     {
-      imports = [ self.modules.homeManager.starshipFormat ];
+      imports = [ inputs.shardpool.modules.homeManager.starshipFormat ];
 
       config.programs.starship = {
         enable = true;
