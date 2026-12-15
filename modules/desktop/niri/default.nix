@@ -121,6 +121,20 @@
         runtimeInputs = [ pkgs.wl-clipboard ];
         text = builtins.readFile ./scripts/clipboard-primary-mirror.sh;
       };
+      confirmClose = pkgs.writeScriptBin "confirm-close.nu" (builtins.readFile ./scripts/confirm-close.nu);
+      conditionalFullscreen = pkgs.writeScriptBin "conditional-fullscreen.nu" (
+        builtins.readFile ./scripts/conditional-fullscreen.nu
+      );
+      eveToggle = pkgs.writeScriptBin "eve-toggle.nu" (builtins.readFile ./scripts/toggle-eve.nu);
+      windowInfo = pkgs.writeShellApplication {
+        name = "window-info.sh";
+        runtimeInputs = with pkgs; [
+          jq
+          niri
+          yad
+        ];
+        text = builtins.readFile ./scripts/window-info.sh;
+      };
     in
     {
       imports = [ self.modules.homeManager.dolphin ];
@@ -147,20 +161,10 @@
           xwayland-satellite
         ]
         ++ [
-          (pkgs.writeScriptBin "confirm-close.nu" (builtins.readFile ./scripts/confirm-close.nu))
-          (pkgs.writeScriptBin "conditional-fullscreen.nu" (
-            builtins.readFile ./scripts/conditional-fullscreen.nu
-          ))
-          (pkgs.writeScriptBin "eve-toggle.nu" (builtins.readFile ./scripts/toggle-eve.nu))
-          (pkgs.writeShellApplication {
-            name = "window-info.sh";
-            runtimeInputs = with pkgs; [
-              jq
-              niri
-              yad
-            ];
-            text = builtins.readFile ./scripts/window-info.sh;
-          })
+          confirmClose
+          conditionalFullscreen
+          eveToggle
+          windowInfo
           (pkgs.writers.writePython3Bin "discord-mute-toggle" {
             flakeIgnore = [
               "E265"
@@ -351,7 +355,7 @@
                 };
                 "Mod+f" = {
                   action = lib.mkDefault (spawn [
-                    "${config.home.homeDirectory}/.nix-profile/bin/conditional-fullscreen.nu"
+                    "${conditionalFullscreen}/bin/conditional-fullscreen.nu"
                   ]);
                   repeat = false;
                 };
@@ -361,14 +365,14 @@
                 };
                 "Mod+g" = {
                   action = lib.mkDefault (spawn [
-                    "${config.home.homeDirectory}/.nix-profile/bin/eve-toggle.nu"
+                    "${eveToggle}/bin/eve-toggle.nu"
                   ]);
                   repeat = false;
                 };
                 "Mod+o".action = show-hotkey-overlay;
                 "Mod+q" = {
                   action = lib.mkDefault (spawn [
-                    "${config.home.homeDirectory}/.nix-profile/bin/confirm-close.nu"
+                    "${confirmClose}/bin/confirm-close.nu"
                   ]);
                   repeat = false;
                 };
@@ -392,7 +396,7 @@
 
                 "Mod+F1" = {
                   action = spawn [
-                    "${config.home.homeDirectory}/.nix-profile/bin/window-info.sh"
+                    "${windowInfo}/bin/window-info.sh"
                   ];
                   repeat = false;
                 };

@@ -95,6 +95,27 @@
     }:
     let
       hyprCfg = nixosConfig.ryk.hyprland;
+      conditionalKillHypr = pkgs.writeScriptBin "conditional-kill-hypr.nu" ''
+        #!/usr/bin/env nu
+
+        # because I'm tired of accidentally killing EVE Online
+
+        def is_in_list [value, list: list] {
+          $value in $list
+        }
+
+        let protected_app_classes = ["steam_app_8500"]
+        let active_class = (hyprctl activewindow | parse -r 'class: (?<class>.+)' | get class | first)
+        let is_present = (is_in_list $active_class $protected_app_classes)
+
+        if $is_present {
+            # If the active window is my_app_using_F3, do nothing
+            exit 0
+        } else {
+            # Otherwise, close the active window
+            hyprctl dispatch killactive
+        }
+      '';
     in
     {
       imports = [ self.modules.homeManager.dolphin ];
@@ -114,27 +135,7 @@
         wl-clipboard-x11
         wlogout
         wtype
-        (pkgs.writeScriptBin "conditional-kill-hypr.nu" ''
-          #!/usr/bin/env nu
-
-          # because I'm tired of accidentally killing EVE Online
-
-          def is_in_list [value, list: list] {
-            $value in $list
-          }
-
-          let protected_app_classes = ["steam_app_8500"]
-          let active_class = (hyprctl activewindow | parse -r 'class: (?<class>.+)' | get class | first)
-          let is_present = (is_in_list $active_class $protected_app_classes)
-
-          if $is_present {
-              # If the active window is my_app_using_F3, do nothing
-              exit 0
-          } else {
-              # Otherwise, close the active window
-              hyprctl dispatch killactive
-          }
-        '')
+        conditionalKillHypr
       ];
 
       services = {
@@ -340,7 +341,7 @@
               [
                 "$mainMod, Return, exec, $terminal"
                 "$mainMod, E, exec, $fileManager"
-                "$mainMod, Q, exec, ${config.home.homeDirectory}/.nix-profile/bin/conditional-kill-hypr.nu"
+                "$mainMod, Q, exec, ${conditionalKillHypr}/bin/conditional-kill-hypr.nu"
                 "$mainMod SHIFT, Q, killactive"
 
                 "$mainMod, F, fullscreen"
