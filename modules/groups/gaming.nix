@@ -18,6 +18,7 @@
         discord
         lutris
         moonlight
+        proton
       ];
 
       home.packages = with pkgs; [
