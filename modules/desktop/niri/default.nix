@@ -20,6 +20,13 @@
           description = "Monitors to define.";
         };
 
+        gameOutput = lib.mkOption {
+          type = lib.types.nullOr lib.types.str;
+          default = null;
+          description = "Output that game windows open on, whichever output has focus.";
+          example = "DP-1";
+        };
+
         touch = lib.mkOption {
           type = lib.types.nullOr (
             lib.types.submodule {
@@ -484,6 +491,16 @@
                   default-column-width = p50;
                 }
               ]
+              ++ lib.optional (niriCfg.gameOutput != null) {
+                # Rules beat the output a window requests at first open, but a
+                # fullscreen request made after the window maps can still move it.
+                matches = [
+                  { app-id = "^steam_app_"; }
+                  { app-id = "\\.exe$"; }
+                  { app-id = "^gamescope$"; }
+                ];
+                open-on-output = niriCfg.gameOutput;
+              }
               ++
                 # game-specific rules
                 [

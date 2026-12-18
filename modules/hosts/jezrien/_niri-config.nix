@@ -49,5 +49,6 @@
     };
 
     touch.input = "HDMI-A-1";
+    gameOutput = "DP-1";
   };
 }

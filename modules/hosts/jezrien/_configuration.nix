@@ -228,7 +228,14 @@
 
   ### custom module stuff
   ryk = {
-    dankMaterialShell.screenshotBackend = "swappy";
+    dankMaterialShell = {
+      screenshotBackend = "swappy";
+      # Keep DMS off the HDMI-A-1 touch panel.
+      screens = [
+        "DP-1"
+        "DP-2"
+      ];
+    };
     pipewire = {
       quantum = 256;
       noiseSuppression.enable = false;

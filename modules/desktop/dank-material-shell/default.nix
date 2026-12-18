@@ -31,6 +31,16 @@
           description = "Feature-owned bar widgets to place immediately after the system tray.";
         };
 
+        screens = lib.mkOption {
+          type = lib.types.listOf lib.types.str;
+          default = [ "all" ];
+          description = "Outputs (connector names) for the bar, notifications, OSD, toasts, notepad and wallpaper. The lock screen always covers every output.";
+          example = [
+            "DP-1"
+            "DP-2"
+          ];
+        };
+
         avatar = lib.mkOption {
           type = lib.types.nullOr lib.types.path;
           default = ./avatar.png;
@@ -139,6 +149,14 @@
               acSuspendTimeout = 3600; # 60 min
               lockBeforeSuspend = true;
 
+              screenPreferences = lib.genAttrs [
+                "notifications"
+                "osd"
+                "toast"
+                "notepad"
+                "wallpaper"
+              ] (_: rykCfg.dankMaterialShell.screens);
+
               # settings.json is a read-only store symlink, so the DMS settings
               # GUI cannot persist bar layout changes — the widget list has to
               # live here. Only identity, position and the widget lists are
@@ -152,7 +170,7 @@
                   name = "Main Bar";
                   enabled = true;
                   position = 0; # top
-                  screenPreferences = [ "all" ];
+                  screenPreferences = rykCfg.dankMaterialShell.screens;
 
                   leftWidgets = [
                     "launcherButton"
