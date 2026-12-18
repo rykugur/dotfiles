@@ -32,11 +32,22 @@
           y = -1440;
         };
       };
+      # 480x1920 touch panel, mounted landscape under DP-1 (1920x480 after
+      # rotation). Flip rotation to 270 if the image is upside down.
+      "HDMI-A-1" = {
+        mode = {
+          width = 480;
+          height = 1920;
+          refresh = 60.0;
+        };
+        transform.rotation = 90;
+        position = {
+          x = 760;
+          y = 1440;
+        };
+      };
     };
 
-    touch = {
-      input = "HDMI-A-1";
-      rotation = "90";
-    };
+    touch.input = "HDMI-A-1";
   };
 }
