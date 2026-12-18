@@ -1,3 +1,5 @@
+alias :q = exit
+
 $env.abbreviations = {}
 
 source ./docker.nu
