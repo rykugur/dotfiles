@@ -34,7 +34,7 @@
         screens = lib.mkOption {
           type = lib.types.listOf lib.types.str;
           default = [ "all" ];
-          description = "Outputs (connector names) for the bar, notifications, OSD, toasts, notepad and wallpaper. The lock screen always covers every output.";
+          description = "Outputs (connector names) for the bar, dock, notifications, OSD, toasts and notepad. The wallpaper and lock screen always cover every output.";
           example = [
             "DP-1"
             "DP-2"
@@ -154,8 +154,17 @@
                 "osd"
                 "toast"
                 "notepad"
-                "wallpaper"
               ] (_: rykCfg.dankMaterialShell.screens);
+
+              # Declared only to limit its screens. DockConfig.normalize fills
+              # every other field (enabled, bottom edge) from the DMS defaults.
+              dockConfigs = [
+                {
+                  id = "dock";
+                  name = "Dock";
+                  screenPreferences = rykCfg.dankMaterialShell.screens;
+                }
+              ];
 
               # settings.json is a read-only store symlink, so the DMS settings
               # GUI cannot persist bar layout changes — the widget list has to
