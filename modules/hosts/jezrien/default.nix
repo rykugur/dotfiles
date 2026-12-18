@@ -39,6 +39,7 @@ let
         self.modules.nixos.starcitizen
         self.modules.nixos.meta-quest-2
 
+        self.modules.nixos.elgato
         self.modules.nixos._1password
         self.modules.nixos.btrfs
         self.modules.nixos.dusty-nfs

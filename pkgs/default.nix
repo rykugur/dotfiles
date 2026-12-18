@@ -17,6 +17,8 @@ in
   # The VITURE One IMU -> opentrack UDP bridge:
   xr-to-opentrack = pkgs.callPackage ./xr-to-opentrack.nix { };
   trios = pkgs.callPackage ./trios.nix { };
+  # Stream Deck software, used by modules/nixos/elgato.nix
+  opendeck = pkgs.callPackage ./opendeck.nix { };
   # misc
   jackify = pkgs.callPackage ./jackify.nix { };
   eve-wrench = pkgs.callPackage ./eve-wrench.nix { };
