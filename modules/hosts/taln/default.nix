@@ -52,7 +52,7 @@ in
                 oh-my-pi
                 sops
                 ssh
-                eve-frontier
+                eve-frontier-dev
                 starsector
                 superfile
                 inputs.shardpool.modules.homeManager.television

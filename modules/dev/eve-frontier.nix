@@ -44,7 +44,7 @@
           };
     };
 
-  flake.modules.homeManager.eve-frontier =
+  flake.modules.homeManager.eve-frontier-dev =
     {
       lib,
       config,

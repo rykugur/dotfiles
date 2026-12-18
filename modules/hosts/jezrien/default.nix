@@ -156,6 +156,7 @@ let
                   superfile
                   wow
                   eve-frontier
+                  eve-frontier-dev
                   swappy
                   inputs.shardpool.modules.homeManager.television
                   wezterm
